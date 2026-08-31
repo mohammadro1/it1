@@ -1,0 +1,16 @@
+{
+  "name": "NDEIS — سامانه کنترل روزانه تجهیزات NIPCO",
+  "short_name": "NDEIS",
+  "description": "کنترل روزانه تجهیزات: اسکن بارکد، چک‌لیست، ثبت OK/NOK، داشبورد و گزارش‌ها",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#14171d",
+  "theme_color": "#14171d",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

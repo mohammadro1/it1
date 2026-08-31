@@ -1,1 +1,178 @@
 @import "tailwindcss";
+
+@theme {
+  --font-body: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Lalezar", "Vazirmatn", sans-serif;
+
+  --color-ink-950: #0b0d11;
+  --color-ink-900: #14171d;
+  --color-ink-850: #191d24;
+  --color-ink-800: #1f242d;
+  --color-ink-700: #2a303c;
+  --color-ink-600: #39414f;
+  --color-ink-500: #4d5666;
+  --color-ink-400: #6b7484;
+  --color-ink-300: #99a1af;
+  --color-ink-200: #c6cbd4;
+  --color-ink-100: #e5e8ed;
+
+  --color-paper: #f1f2ec;
+  --color-card: #fbfbf7;
+  --color-line: #e0e2d7;
+  --color-linedark: #c9ccbc;
+
+  --color-brand-300: #ffd063;
+  --color-brand-400: #ffbe2e;
+  --color-brand-500: #f5a300;
+  --color-brand-600: #d98e00;
+  --color-brand-700: #b07300;
+
+  --color-flame-500: #e8641b;
+  --color-flame-600: #cd5312;
+
+  --color-ok-50: #e8f5ee;
+  --color-ok-100: #d0ebdd;
+  --color-ok-500: #1d9e63;
+  --color-ok-600: #14814e;
+  --color-ok-700: #0f6a40;
+
+  --color-nok-50: #fbecee;
+  --color-nok-100: #f6d7db;
+  --color-nok-500: #d5484a;
+  --color-nok-600: #b93335;
+  --color-nok-700: #98282a;
+
+  --color-warn-50: #faf3dd;
+  --color-warn-100: #f3e5b8;
+  --color-warn-500: #dd9a06;
+  --color-warn-600: #b87e02;
+
+  --color-steel-50: #eaf1f6;
+  --color-steel-100: #d5e3ec;
+  --color-steel-500: #4a7a9b;
+  --color-steel-600: #3b688a;
+}
+
+html {
+  font-family: var(--font-body);
+}
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink-900);
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- scrollbar ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b9bca9 transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #b9bca9; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- signature surfaces ---------- */
+.hazard {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-brand-500) 0 12px,
+    var(--color-ink-900) 12px 24px
+  );
+}
+.blueprint {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.blueprint-light {
+  background-image: radial-gradient(rgba(20, 23, 29, 0.075) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.grid-dark {
+  background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ---------- motion ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes scanline {
+  0% { top: 6%; }
+  50% { top: 90%; }
+  100% { top: 6%; }
+}
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes slideToast {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes barGrow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes widthGrow {
+  from { width: 0; }
+}
+.anim-fade-up { animation: fadeUp 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.anim-fade { animation: fadeIn 0.3s ease both; }
+.anim-pop { animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.anim-toast { animation: slideToast 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.1) both; }
+.anim-bar { animation: barGrow 0.7s cubic-bezier(0.25, 0.8, 0.3, 1) both; transform-origin: bottom; }
+.anim-width { animation: widthGrow 0.8s cubic-bezier(0.25, 0.8, 0.3, 1) both; }
+.scanline {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: var(--color-brand-400);
+  box-shadow: 0 0 14px 3px rgba(245, 163, 0, 0.55);
+  animation: scanline 2.4s ease-in-out infinite;
+}
+.dot-live { animation: blinkDot 1.6s ease infinite; }
+
+.stagger > * { animation: fadeUp 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.stagger > *:nth-child(6) { animation-delay: 0.22s; }
+.stagger > *:nth-child(7) { animation-delay: 0.26s; }
+.stagger > *:nth-child(8) { animation-delay: 0.3s; }
+
+/* ---------- focus / base controls ---------- */
+input, select, textarea, button { font-family: inherit; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 2px solid rgba(245, 163, 0, 0.55);
+  outline-offset: 1px;
+}
+
+/* ---------- print ---------- */
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; border: none !important; }
+  main { overflow: visible !important; }
+}
